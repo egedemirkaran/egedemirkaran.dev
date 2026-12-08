@@ -423,9 +423,10 @@ var snowStorm = (function(window, document) {
     };
 
     this.move = function() {
-      var vX = s.vX*windOffset, yDiff;
+      var speedScale = 0.25;
+      var vX = s.vX*windOffset*speedScale, yDiff;
       s.x += vX;
-      s.y += (s.vY*s.vAmp);
+      s.y += s.vY*s.vAmp*speedScale;
       if (s.x >= screenX || screenX-s.x < storm.flakeWidth) { // X-axis scroll check
         s.x = 0;
       } else if (vX < 0 && s.x-storm.flakeLeftOffset < -storm.flakeWidth) {

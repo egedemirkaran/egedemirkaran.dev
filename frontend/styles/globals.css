@@ -2,6 +2,7 @@
 @config "../tailwind.config.js";
 
 :root {
+	color-scheme: only dark;
 	font-family: Arial, sans-serif;
 	margin: 0;
 	box-sizing: border-box;

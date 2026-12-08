@@ -27,7 +27,6 @@ export const Navbar = ({ pages }: { pages: Pages[] }) => {
     }, []);
 
     return <header className="flex items-center justify-between gap-2 px-4 pt-4 lg:gap-5 lg:px-5 lg:pt-5">
-        <div className="min-w-0 flex-1"><Spotify /></div>
         <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-navigation" aria-expanded={menuOpen}
             onClick={openMenu}
             className="mobile-menu-control inline-flex lg:hidden">
@@ -42,6 +41,7 @@ export const Navbar = ({ pages }: { pages: Pages[] }) => {
                 </Link>
             ))}
         </nav>
+        <div className="min-w-0 flex flex-1 justify-end"><Spotify /></div>
         <dialog ref={menu} id="mobile-navigation" aria-label="Navigation menu" onClose={() => setMenuOpen(false)} className="mobile-navigation lg:hidden">
             <div className="mobile-navigation-inner">
                 <div className="mobile-navigation-header">
