@@ -1,0 +1,232 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+:root {
+	font-family: Arial, sans-serif;
+	margin: 0;
+	box-sizing: border-box;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	min-height: 100%;
+	background-image: linear-gradient(to bottom right, #0f172a, #1e293b);
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  cursor:url('../public/cursor.png'), auto !important;
+}
+
+
+.mobile-menu-control {
+  align-items: center;
+  background: #1e293b;
+  border-radius: 0.625rem;
+  color: #f1f5f9;
+  flex: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.mobile-menu-control svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.mobile-menu-control:hover {
+  background: #334155;
+}
+
+.mobile-menu-control:focus-visible,
+.mobile-navigation-link:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+.mobile-navigation {
+  position: fixed;
+  inset: 0;
+  background: #0f172a;
+  color: #f1f5f9;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  overscroll-behavior: contain;
+}
+
+.mobile-navigation-inner {
+  width: min(100%, 36rem);
+  margin-inline: auto;
+}
+
+.mobile-navigation-header,
+.mobile-navigation-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.mobile-navigation-header {
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #334155;
+}
+
+.mobile-navigation-brand {
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  overflow-wrap: anywhere;
+}
+
+.mobile-navigation-brand img {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.375rem;
+  object-fit: cover;
+}
+
+.mobile-navigation-links {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: clamp(1.75rem, 18vh, 10rem) 1.5rem;
+}
+
+.mobile-navigation-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+  padding: 0.75rem clamp(1rem, 5vw, 1.5rem);
+  border: 1px solid #334155;
+  border-radius: 0.625rem;
+  background: #172236;
+  color: #f1f5f9;
+  font-size: clamp(1.75rem, 8vw, 3.25rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.mobile-navigation-link svg {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.mobile-navigation-link:hover {
+  background: #25354c;
+}
+
+.mobile-navigation-link[aria-current='page'] {
+  background: #bae6fd;
+  border-color: #bae6fd;
+  color: #0c263c;
+}
+
+.mobile-navigation ::selection {
+  color: #0c263c;
+  background: #7dd3fc;
+}
+
+html:has(.mobile-navigation[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-navigation[open] .mobile-navigation-links {
+    animation: mobile-navigation-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes mobile-navigation-enter {
+  from { transform: translateY(0.625rem); }
+  to { transform: translateY(0); }
+}
+
+#hoverAnimation {
+  display: inline-block;
+  position: relative;
+}
+
+.tab-menu > button {
+  cursor: pointer;
+  padding: 8px 16px;
+  border: 0;
+  background: none;
+  opacity: 0.7;
+}
+
+.tab-menu > button:hover {
+  color: white;
+  opacity: 1;
+}
+
+.tab-menu {
+  border-bottom: 1px solid grey;
+}
+
+.tab-menu > button.focus {
+  opacity: 1;
+  color: white
+}
+
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.selected {
+  display: block;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  word-wrap: break-word;
+  background-clip: border-box;
+  border: 0 solid transparent;
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+  border-radius: .6rem;
+}
+
+#hoverAnimation:after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #0087ca;
+  transform-origin: center;
+  transition: transform 0.40s ease-out;
+}
+
+#hoverAnimation:hover:after {
+  transform: scaleX(1);
+  transform-origin: center;
+}
+
+#container {
+  display: flex;
+  align-items: center;
+  justify-content: center
+}
+
+

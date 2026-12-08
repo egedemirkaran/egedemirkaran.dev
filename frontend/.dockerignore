@@ -1,0 +1,14 @@
+.git
+node_modules
+.next
+out
+coverage
+*.tsbuildinfo
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+.impeccable
+.vscode
+.idea
+AGENTS.md

@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+/.impeccable/
+/AGENTS.md
