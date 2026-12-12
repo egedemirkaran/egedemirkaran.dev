@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { getBackendUrl } from './backend';
 
 export interface SpotifySong {
     name: string;
@@ -20,7 +21,7 @@ export function SpotifyProvider({ children }: { children: ReactNode }) {
     const [playback, setPlayback] = useState<Playback>(connecting);
 
     useEffect(() => {
-        const url = new URL('/ws/spotify', window.location.href);
+        const url = new URL('/ws/spotify', getBackendUrl());
         url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
 
         let socket: WebSocket | undefined;

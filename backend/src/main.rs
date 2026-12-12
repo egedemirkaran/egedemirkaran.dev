@@ -4,6 +4,7 @@ mod spotify;
 mod stream;
 mod weather;
 
+use axum::http::{HeaderValue, Method};
 use axum::{
     Json, Router,
     extract::{State, WebSocketUpgrade},
@@ -19,6 +20,7 @@ use std::{
 };
 use stream::PlaybackStream;
 use tokio::net::TcpListener;
+use tower_http::cors::{Any, CorsLayer};
 
 #[derive(Serialize)]
 struct ApiResponse<T> {
@@ -67,6 +69,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         Ok(_) | Err(env::VarError::NotPresent) => None,
         Err(error) => return Err(error.into()),
     };
+    let cors_origins =
+        env::var("CORS_ALLOWED_ORIGINS").unwrap_or_else(|_| "https://egedemirkaran.dev".into());
+
+    let cors_origins = cors_origins
+        .split(',')
+        .map(str::trim)
+        .filter(|origin| !origin.is_empty())
+        .map(str::parse::<HeaderValue>)
+        .collect::<Result<Vec<_>, _>>()?;
     let spotify = Spotify::from_env()?;
     if spotify.is_none() {
         tracing::warn!("Spotify is not configured");
@@ -92,6 +103,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             Router::new()
                 .route("/health", get(health::check))
                 .with_state(health::HealthState { spotify, weather }),
+        )
+        .layer(
+            CorsLayer::new()
+                .allow_origin(cors_origins)
+                .allow_methods([Method::GET])
+                .allow_headers(Any),
         );
 
     let listener = TcpListener::bind(addr).await?;

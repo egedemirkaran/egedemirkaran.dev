@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { getBackendUrl } from './backend';
 
 interface Weather {
     city: string;
@@ -26,7 +27,7 @@ export function WeatherProvider({ children }: { children: ReactNode }) {
         async function refresh() {
             let delay = 30 * 60_000;
             try {
-                const response = await fetch('/api/weather', {
+                const response = await fetch(`${getBackendUrl()}/api/weather`, {
                     signal: AbortSignal.any([request.signal, AbortSignal.timeout(8_000)]),
                 });
                 if (!response.ok) throw new Error('Weather unavailable');

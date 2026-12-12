@@ -4,6 +4,8 @@ Rust/Axum service for `egedemirkaran.dev`. It streams Spotify playback and serve
 
 See [.env.example](.env.example) for available settings. The default listen address is `127.0.0.1:3001`.
 
+The browser-facing backend origin is `https://pbackend.egedemirkaran.dev`. `CORS_ALLOWED_ORIGINS` is a comma-separated allowlist of website origins; its default allows the production website and the standard local development and preview ports. WebSocket connections also use the direct backend origin and do not rely on CORS headers.
+
 ## Spotify
 
 Axum refreshes the access token automatically. It normally polls every 3 seconds while viewers are connected and checks near the expected end of a track. New viewers receive the latest cached snapshot when available. After the last viewer leaves, the baseline polling interval increases to 10 seconds. Polling stops and the snapshot is cleared after 30 minutes without viewers. Paused playback, empty sessions, and non-music items are reported as idle. Missing Spotify settings cause the WebSocket to report an error state.
