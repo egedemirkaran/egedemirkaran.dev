@@ -104,6 +104,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .route("/health", get(health::check))
                 .with_state(health::HealthState { spotify, weather }),
         )
+        .fallback(not_found)
         .layer(
             CorsLayer::new()
                 .allow_origin(cors_origins)
@@ -122,6 +123,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     })
     .await?;
     Ok(())
+}
+
+async fn not_found() -> (StatusCode, Json<ApiResponse<()>>) {
+    ApiResponse::error(
+        StatusCode::NOT_FOUND,
+        "The requested endpoint was not found.",
+    )
 }
 
 async fn spotify_websocket(
